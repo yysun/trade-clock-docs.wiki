@@ -1,1 +1,47 @@
-Welcome to the trade-clock-docs wiki!
+---
+title: "Project Wiki"
+type: "index"
+status: "active"
+last_commit: "aa540eaa718be3a07bba635b6264fae658632122"
+updated_at: "2026-05-08"
+---
+
+# TradeClock 项目 Wiki
+
+本 Wiki 以当前仓库 `HEAD` 提交内容为准，使用中文整理 TradeClock 的产品目标、工作区结构、数据模型、脚本入口与主要运行流程。
+
+## 项目导航
+
+### 功能页
+
+- [[tradeclock-overview]]: 项目定位、产品边界与核心承诺。
+- [[agent-workspace]]: AI 工作区结构、技能目录、文档目录与数据目录。
+- [[script-cli]]: 确定性脚本入口、调用方式与主要职责。
+- [[data-layout]]: `data/` 下的日期优先存储结构与检索优先级。
+
+### 实体页
+
+- [[checkpoint-record]]: Checkpoint 结构、字段与生成目标。
+- [[review-and-decision-artifacts]]: Review 与 Decision 工件的职责与差异。
+
+### 流程页
+
+- [[checkpoint-generation]]: 生成检查点简报的主流程。
+- [[review-and-decision-flow]]: 实际决策记录与后续复盘流程。
+
+### 概念页
+
+- [[reasoning-chain]]: Snapshot -> Market Memory -> Tension -> Tactical Insight -> Suggested Next Move -> Review 推理链。
+- [[safety-and-confidence]]: 安全边界、风险优先与置信度约束。
+
+## 本次收录范围
+
+- 已纳入根文档：`AGENTS.md`、`README.md`
+- 已纳入需求与计划文档：`.docs/tradeclock-requirement.md`、`.docs/reqs/2026/05/08/req-tradeclock-mvp.md`、`.docs/plans/2026/05/08/plan-tradeclock-mvp.md`
+- 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`
+- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`
+
+## 说明
+
+- Wiki 内容是对源码与文档的摘要，不替代原始文件。
+- 当脚本、需求或数据结构演化后，应重新 ingest 并更新相关页面。
