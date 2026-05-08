@@ -2,7 +2,7 @@
 title: "Project Wiki"
 type: "index"
 status: "active"
-last_commit: "bbe10a401b5040a944f2f74e8dede1a6d642ccee"
+last_commit: "07c4a3833772d778c70dcdee50ae266865278ce3"
 updated_at: "2026-05-08"
 ---
 
@@ -44,14 +44,16 @@ updated_at: "2026-05-08"
 
 - 已纳入根文档：`AGENTS.md`、`README.md`
 - 已纳入需求与计划文档：`.docs/tradeclock-requirement.md`、`.docs/reqs/2026/05/08/req-tradeclock-mvp.md`、`.docs/plans/2026/05/08/plan-tradeclock-mvp.md`
-- 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`
-- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`、`data/cache/live-snapshots/README.md`
+- 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`、`.agents/skills/tradeclock/references/workflow-contract.md`、`.agents/skills/tradeclock/references/validation.md`
+- 已纳入模板文档：`.agents/skills/tradeclock/templates/suggested-next-move.md`、`.agents/skills/tradeclock/templates/watchlist-snapshot-template.json`
+- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`、`data/snapshots/watchlist/README.md`
 
 ## 当前重点变化
 
 - 运行模型从设计起就是 host-first：用户通过 Copilot、Codex、Gemini 等 agent host 提问，脚本只接收结构化参数；最近更新的是这条边界在 README、Skill 和 Wiki 中的写法。
-- 新增实时 snapshot 获取与缓存层，用于把外部盘中数据归一化为 TradeClock snapshot。
-- 新增单 symbol 简版回答流程，用于把结构化 `symbol` 请求直接转换成更短的操作卡片。
+- 工作区初始化、watchlist 维护和 snapshot inbox 写入现在完全交给 host 文件 I/O；若需要模板，统一以 `watchlist-snapshot-template.json` 为准，不再依赖初始化或更新 wrapper 脚本。
+- 确定性脚本层收敛为实时抓取、checkpoint/review/decision 生成、symbol 简答与校验；新增 workflow contract 与 validation 参考文档来固定输出契约和本地验证范围。
+- 实时 snapshot 仍支持重试和缓存回退，但 `data/cache/live-snapshots/` 现在只作为按需创建的运行时缓存存在；持久化说明集中保留在 `data/README.md` 和脚本文档中。
 
 ## 说明
 

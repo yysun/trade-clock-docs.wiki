@@ -7,6 +7,7 @@ source_paths:
   - ".docs/reqs/2026/05/08/req-tradeclock-mvp.md"
   - ".docs/plans/2026/05/08/plan-tradeclock-mvp.md"
   - ".agents/skills/tradeclock/scripts/lib/models.js"
+  - ".agents/skills/tradeclock/references/workflow-contract.md"
 updated_at: "2026-05-08"
 ---
 
@@ -14,7 +15,7 @@ updated_at: "2026-05-08"
 
 ## 事实
 
-Checkpoint 是 TradeClock 的核心实体，表示某个 symbol 在特定时间点的一次市场读取。需求和脚本模型都要求它至少包含：
+Checkpoint 是 TradeClock 的核心实体，表示某个 symbol 在特定时间点的一次市场读取。需求、脚本模型和 workflow contract 都要求它至少包含：
 
 - symbol
 - checkpointTime
@@ -30,7 +31,7 @@ Checkpoint 是 TradeClock 的核心实体，表示某个 symbol 在特定时间�
 - reviewNotes
 - disclaimer
 
-脚本实现中，`buildCheckpointRecord` 会根据输入 snapshot 和前一个 checkpoint 计算变化、张力、建议动作与置信度。
+其中 `suggestedMove` 不只是动作类别，还应带上 reason、confirmation、invalidation、risk、avoid、nextReview 等可复核字段。脚本实现中，`buildCheckpointRecord` 会根据输入 snapshot 和前一个 checkpoint 计算变化、张力、建议动作与置信度。
 
 ## 解释
 

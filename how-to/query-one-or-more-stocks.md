@@ -47,7 +47,7 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 常见落地结果是：
 
 - 如果要快速扫一遍，host 调用 `ask-symbol.js` 并传入结构化 `symbols`
-- 如果需要每只都生成完整 briefing，host 会逐个调用 `brief-symbol.js`，或者先抓 snapshot 再逐个生成 checkpoint
+- 如果需要每只都生成完整 briefing，host 会逐个调用 `brief-symbol.js`，或者先把 ready snapshot 写入 watchlist inbox，再调用 `generate-checkpoint.js --watchlist`
 
 ## host 实际在做什么
 
@@ -60,6 +60,8 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 5. 把结果重新组织成人能读的回答。
 
 这意味着“查询股票”本质上是 host 编排流程，不是 JS 在做自然语言解析。
+
+如果 host 选择自己准备 snapshot 文件，应直接写 `data/snapshots/watchlist/{SYMBOL}.json`。推荐从 `watchlist-snapshot-template.json` 复制，再把所有 `REQUIRED_*` 字段替换为真实值。
 
 ## 查询结果通常会长什么样
 

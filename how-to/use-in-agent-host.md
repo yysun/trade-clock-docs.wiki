@@ -64,6 +64,13 @@ TradeClock 不要求固定在某一种交互壳里。
 - 自然语言差异不会污染 JS 层。
 - 测试可以稳定地围绕结构化输入编写。
 
+同样因此，host 现在也应直接负责：
+
+- 创建或维护 `data/watchlist.md`
+- 创建 symbol 根目录与 `memory.md`
+- 在 `data/snapshots/watchlist/` 写入 ready snapshot JSON
+- 需要模板时复制 `watchlist-snapshot-template.json`
+
 ## 什么时候才直接运行脚本
 
 直接运行 `node ...js` 主要用于：

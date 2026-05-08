@@ -7,6 +7,7 @@ source_paths:
   - ".docs/reqs/2026/05/08/req-tradeclock-mvp.md"
   - ".docs/plans/2026/05/08/plan-tradeclock-mvp.md"
   - ".agents/skills/tradeclock/scripts/lib/models.js"
+  - ".agents/skills/tradeclock/references/workflow-contract.md"
 updated_at: "2026-05-08"
 ---
 
@@ -20,6 +21,8 @@ TradeClock 把“系统建议”和“用户实际动作”分开保存：
 - Decision：记录用户实际做了什么，例如 `waited`、`entered`、`watched_only`。
 
 Review 工件至少包含 checkpoint 引用、后续 snapshot、outcomeStatus、assessment、confidenceReflection、riskReflection、lessons。Decision 工件至少包含 symbol、decisionTime、actualAction，以及可选的 checkpointReference 和 notes。
+
+这两类工件和 checkpoint 一样，都是 append-only 时间戳文件；如果同一 symbol、时间戳和类型已存在，脚本应拒绝覆盖。
 
 ## 解释
 
