@@ -30,6 +30,11 @@ updated_at: "2026-05-08"
 - [[review-and-decision-flow]]: 实际决策记录与后续复盘流程。
 - [[live-symbol-briefing]]: 单个 symbol 从自动抓取 snapshot 到直接输出 briefing 的最短路径。
 
+### How-To
+
+- [[use-in-agent-host]]: 如何在 Copilot、Codex、Gemini 等 agent host 中使用 TradeClock。
+- [[query-one-or-more-stocks]]: 如何查询一只或多只股票，并让 host 触发对应的结构化流程。
+
 ### 概念页
 
 - [[reasoning-chain]]: Snapshot -> Market Memory -> Tension -> Tactical Insight -> Suggested Next Move -> Review 推理链。

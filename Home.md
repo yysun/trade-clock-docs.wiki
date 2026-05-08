@@ -16,6 +16,7 @@ updated_at: "2026-05-08"
 
 - [[tradeclock-overview]]: 项目定位、产品边界与核心承诺。
 - [[agent-workspace]]: AI 工作区结构、技能目录、文档目录与数据目录。
+- [[script-cli]]: 确定性脚本入口、调用方式与主要职责。
 - [[data-layout]]: `data/` 下的日期优先存储结构与检索优先级。
 
 ### 实体页
@@ -27,7 +28,12 @@ updated_at: "2026-05-08"
 
 - [[checkpoint-generation]]: 生成检查点简报的主流程。
 - [[review-and-decision-flow]]: 实际决策记录与后续复盘流程。
-- [[live-symbol-briefing]]: host 先解析自然语言，再抓取 snapshot 并输出单个或多个 symbol 的简版回答。
+- [[live-symbol-briefing]]: 单个 symbol 从自动抓取 snapshot 到直接输出 briefing 的最短路径。
+
+### How-To
+
+- [[use-in-agent-host]]: 如何在 Copilot、Codex、Gemini 等 agent host 中使用 TradeClock。
+- [[query-one-or-more-stocks]]: 如何查询一只或多只股票，并让 host 触发对应的结构化流程。
 
 ### 概念页
 
