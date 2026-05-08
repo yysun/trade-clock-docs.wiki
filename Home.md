@@ -2,7 +2,7 @@
 title: "Project Wiki"
 type: "index"
 status: "active"
-last_commit: "aa540eaa718be3a07bba635b6264fae658632122"
+last_commit: "bbe10a401b5040a944f2f74e8dede1a6d642ccee"
 updated_at: "2026-05-08"
 ---
 
@@ -16,7 +16,6 @@ updated_at: "2026-05-08"
 
 - [[tradeclock-overview]]: 项目定位、产品边界与核心承诺。
 - [[agent-workspace]]: AI 工作区结构、技能目录、文档目录与数据目录。
-- [[script-cli]]: 确定性脚本入口、调用方式与主要职责。
 - [[data-layout]]: `data/` 下的日期优先存储结构与检索优先级。
 
 ### 实体页
@@ -28,6 +27,7 @@ updated_at: "2026-05-08"
 
 - [[checkpoint-generation]]: 生成检查点简报的主流程。
 - [[review-and-decision-flow]]: 实际决策记录与后续复盘流程。
+- [[live-symbol-briefing]]: host 先解析自然语言，再抓取 snapshot 并输出单个或多个 symbol 的简版回答。
 
 ### 概念页
 
@@ -39,7 +39,13 @@ updated_at: "2026-05-08"
 - 已纳入根文档：`AGENTS.md`、`README.md`
 - 已纳入需求与计划文档：`.docs/tradeclock-requirement.md`、`.docs/reqs/2026/05/08/req-tradeclock-mvp.md`、`.docs/plans/2026/05/08/plan-tradeclock-mvp.md`
 - 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`
-- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`
+- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`、`data/cache/live-snapshots/README.md`
+
+## 当前重点变化
+
+- 运行模型从设计起就是 host-first：用户通过 Copilot、Codex、Gemini 等 agent host 提问，脚本只接收结构化参数；最近更新的是这条边界在 README、Skill 和 Wiki 中的写法。
+- 新增实时 snapshot 获取与缓存层，用于把外部盘中数据归一化为 TradeClock snapshot。
+- 新增单 symbol 简版回答流程，用于把结构化 `symbol` 请求直接转换成更短的操作卡片。
 
 ## 说明
 

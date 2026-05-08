@@ -2,7 +2,7 @@
 title: "Project Wiki"
 type: "index"
 status: "active"
-last_commit: "aa540eaa718be3a07bba635b6264fae658632122"
+last_commit: "bbe10a401b5040a944f2f74e8dede1a6d642ccee"
 updated_at: "2026-05-08"
 ---
 
@@ -40,7 +40,13 @@ updated_at: "2026-05-08"
 - 已纳入根文档：`AGENTS.md`、`README.md`
 - 已纳入需求与计划文档：`.docs/tradeclock-requirement.md`、`.docs/reqs/2026/05/08/req-tradeclock-mvp.md`、`.docs/plans/2026/05/08/plan-tradeclock-mvp.md`
 - 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`
-- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`
+- 已纳入数据说明：`data/README.md`、`data/symbols/README.md`、`data/cache/live-snapshots/README.md`
+
+## 当前重点变化
+
+- 运行模型从设计起就是 host-first：用户通过 Copilot、Codex、Gemini 等 agent host 提问，脚本只接收结构化参数；最近更新的是这条边界在 README、Skill 和 Wiki 中的写法。
+- 新增实时 snapshot 获取与缓存层，用于把外部盘中数据归一化为 TradeClock snapshot。
+- 新增单 symbol 简版回答流程，用于把结构化 `symbol` 请求直接转换成更短的操作卡片。
 
 ## 说明
 

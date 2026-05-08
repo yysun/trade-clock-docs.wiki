@@ -1,14 +1,16 @@
 ---
 title: "单个 Symbol 自动简报流程"
 type: "flow"
-status: "draft"
+status: "active"
 source_paths:
   - "README.md"
   - ".agents/skills/tradeclock/scripts/README.md"
+  - ".agents/skills/tradeclock/SKILL.md"
   - ".agents/skills/tradeclock/scripts/fetch-symbol-snapshot.js"
   - ".agents/skills/tradeclock/scripts/brief-symbol.js"
   - ".agents/skills/tradeclock/scripts/ask-symbol.js"
   - ".agents/skills/tradeclock/scripts/lib/live-snapshot.js"
+  - "data/README.md"
 updated_at: "2026-05-08"
 ---
 
@@ -20,7 +22,7 @@ updated_at: "2026-05-08"
 
 ## 事实
 
-当前新增了两层入口：
+当前新增了三层执行入口：
 
 - `fetch-symbol-snapshot.js`：抓取单个 symbol 的实时盘中 snapshot，并写入 `data/snapshots/watchlist/{SYMBOL}.json`
 - `brief-symbol.js`：抓 snapshot、生成 checkpoint、打印 briefing，一条命令完成
@@ -43,6 +45,11 @@ updated_at: "2026-05-08"
 - 把最近一次 snapshot 缓存在 `data/cache/live-snapshots/`
 - 在网络失败时回退到缓存，而不是直接中断
 
+写入层现在会把数据分到两个不同区域：
+
+- `data/snapshots/watchlist/`：给 checkpoint 生成流程读取的结构化 snapshot inbox
+- `data/cache/live-snapshots/`：给实时抓取复用的短期缓存
+
 ## Host 调用模型
 
 推荐顺序：
@@ -51,6 +58,8 @@ updated_at: "2026-05-08"
 2. host 调用 `fetch-symbol-snapshot.js` 或 `brief-symbol.js` 获取实时 snapshot。
 3. 如果需要简版回答，host 调用 `ask-symbol.js` 并传入结构化 `symbol` 或 `symbols`。
 4. 如果需要完整工件，host 调用 `generate-checkpoint.js` 或直接使用 `brief-symbol.js` 输出的 briefing。
+
+这个模型适用于桌面端和 CLI 形态的 agent host，不要求用户自己去运行 JS 文件。
 
 ## 解释
 

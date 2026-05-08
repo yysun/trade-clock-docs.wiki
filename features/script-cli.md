@@ -5,6 +5,7 @@ status: "active"
 source_paths:
   - "README.md"
   - ".agents/skills/tradeclock/scripts/README.md"
+  - ".agents/skills/tradeclock/SKILL.md"
   - ".agents/skills/tradeclock/scripts/init-workspace.js"
   - ".agents/skills/tradeclock/scripts/init-watchlist-snapshots.js"
   - ".agents/skills/tradeclock/scripts/update-watchlist-snapshot.js"
@@ -54,6 +55,12 @@ TradeClock 的确定性入口都位于 `.agents/skills/tradeclock/scripts/`：
 - 问答入口：接收 host 已解析好的 `symbol` 或 `symbols` 参数并输出简版答案。
 - 查询：展示最新工件。
 - 校验：确保 JSON 结构与配对 Markdown 同步存在。
+
+## 当前契约
+
+- LLM/host 负责理解自然语言，例如“DIS 什么情况”。
+- 脚本负责结构化执行，例如接收 `symbol`、`symbols`、snapshot 文件路径、时间戳等。
+- `node ...js` 仍可用于 smoke test 和本地验证，但不再是推荐的产品入口。
 
 这些脚本共同实现 [[checkpoint-generation]]、[[review-and-decision-flow]] 与 [[live-symbol-briefing]]。
 
