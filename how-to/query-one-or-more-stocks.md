@@ -9,6 +9,10 @@ source_paths:
   - ".agents/skills/tradeclock/scripts/ask-symbol.js"
   - ".agents/skills/tradeclock/scripts/brief-symbol.js"
   - ".agents/skills/tradeclock/scripts/generate-checkpoint.js"
+  - ".agents/skills/tradeclock/scripts/lib/models.js"
+  - ".agents/skills/tradeclock/templates/suggested-next-move.md"
+  - ".agents/skills/tradeclock/references/workflow-contract.md"
+  - ".agents/skills/tradeclock/rules/safety.md"
 updated_at: "2026-05-08"
 ---
 
@@ -84,6 +88,75 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 - confidence
 - review notes
 
+## 这个系统会给出哪些建议
+
+先区分两个层面：
+
+- 一层是“输出契约支持哪些建议类别”。
+- 另一层是“当前自动生成逻辑实际上会吐出哪些类别”。
+
+### 输出契约支持的建议类别
+
+TradeClock 的 `suggested next move` 当前支持 9 类：
+
+- `wait`：先不动，等待更清晰的结构或确认。
+- `watch`：继续观察，说明 setup 在形成，但还不值得立刻动作。
+- `prepare`：开始准备，但仍然要把确认放在动作前面。
+- `enter_candidate`：满足条件后可考虑进入的候选，不是立即执行命令。
+- `add_candidate`：已有仓位前提下，可考虑加仓的候选。
+- `trim_candidate`：已有仓位前提下，可考虑减仓的候选。
+- `exit_candidate`：已有仓位前提下，可考虑退出的候选。
+- `avoid`：当前环境不适合参与，规避比尝试更有纪律。
+- `review_only`：信息不足或质量不够，只做记录和复查，不升级为动作判断。
+
+无论是哪一类，只要它是一个完整建议，都应该同时带上：
+
+- `reason`
+- `confirmation`
+- `invalidation`
+- `risk`
+- `avoid`
+- `next review`
+
+这也是为什么 TradeClock 的建议更像“战术提示卡”，而不是一句 `买入` 或 `卖出`。
+
+### 当前自动生成逻辑实际会给出的建议
+
+按现在代码里的保守启发式，自动生成 checkpoint / 简版回答时，实际会稳定产出的是下面 4 类：
+
+- `review_only`
+- `wait`
+- `prepare`
+- `watch`
+
+也就是说，当前系统更偏向先回答：
+
+- 现在是否应等待
+- 这个 setup 只是值得观察，还是已经值得准备
+- 数据是否不足到只能先复查
+
+它目前还没有在自动模型里直接产出 `enter_candidate`、`add_candidate`、`trim_candidate`、`exit_candidate`、`avoid` 这些更进一层的类别。它们已经在数据契约和模板里预留好，但不应该在 wiki 里写成“当前一定会自动给出”。
+
+### 这些建议怎么理解
+
+- `review_only`：连“观察 setup”都还不够稳，先承认信息不足。
+- `wait`：看到了一些东西，但更好的纪律是等确认，而不是抢跑。
+- `watch`：setup 在发育，可以继续跟踪，但还没到准备动作的程度。
+- `prepare`：结构开始变得可用，可以提前定义确认条件、失效条件和复查点。
+
+从实盘使用角度看，这套系统目前最擅长的是帮你过滤“现在不该急着动”的场景，而不是激进地产生执行倾向。
+
+### 系统不会怎么表达
+
+TradeClock 不应该把建议写成下面这种样子：
+
+- 直接命令你买入或卖出
+- 暗示结果有保证
+- 省略风险或失效条件
+- 在数据缺失时还给出高把握度动作
+
+如果证据弱，系统应优先退回到 `wait`、`watch`、`avoid` 或 `review_only` 这类保守结果。
+
 ## 什么时候适合一只，什么时候适合多只
 
 - 如果你在盯一个标的并准备做判断，优先单只查询。
@@ -99,5 +172,6 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 ## 相关页面
 
 - [[use-in-agent-host]]
+- [[understand-tradeclock-suggestions]]
 - [[live-symbol-briefing]]
 - [[script-cli]]

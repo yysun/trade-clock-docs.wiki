@@ -2,7 +2,7 @@
 title: "Project Wiki"
 type: "index"
 status: "active"
-last_commit: "07c4a3833772d778c70dcdee50ae266865278ce3"
+last_commit: "97281df77722222bda1037ee626802211a0ee6e4"
 updated_at: "2026-05-08"
 ---
 
@@ -34,6 +34,7 @@ updated_at: "2026-05-08"
 
 - [[use-in-agent-host]]: 如何在 Copilot、Codex、Gemini 等 agent host 中使用 TradeClock。
 - [[query-one-or-more-stocks]]: 如何查询一只或多只股票，并让 host 触发对应的结构化流程。
+- [[understand-tradeclock-suggestions]]: 如何理解系统会给出的建议类别，以及当前自动模型实际会输出什么。
 
 ### 概念页
 
@@ -47,6 +48,7 @@ updated_at: "2026-05-08"
 - 已纳入技能与脚本文档：`.agents/skills/tradeclock/SKILL.md`、`.agents/skills/tradeclock/scripts/README.md`、`.agents/skills/tradeclock/references/workflow-contract.md`、`.agents/skills/tradeclock/references/validation.md`
 - 已纳入模板文档：`.agents/skills/tradeclock/templates/suggested-next-move.md`、`.agents/skills/tradeclock/templates/watchlist-snapshot-template.json`
 - 已纳入数据说明：`data/README.md`、`data/symbols/README.md`、`data/snapshots/watchlist/README.md`
+- 已纳入仓库策略：`.gitignore`
 
 ## 当前重点变化
 
@@ -54,6 +56,8 @@ updated_at: "2026-05-08"
 - 工作区初始化、watchlist 维护和 snapshot inbox 写入现在完全交给 host 文件 I/O；若需要模板，统一以 `watchlist-snapshot-template.json` 为准，不再依赖初始化或更新 wrapper 脚本。
 - 确定性脚本层收敛为实时抓取、checkpoint/review/decision 生成、symbol 简答与校验；新增 workflow contract 与 validation 参考文档来固定输出契约和本地验证范围。
 - 实时 snapshot 仍支持重试和缓存回退，但 `data/cache/live-snapshots/` 现在只作为按需创建的运行时缓存存在；持久化说明集中保留在 `data/README.md` 和脚本文档中。
+- `data/snapshots/watchlist/` 被进一步明确为 runtime inbox：目录说明保留在仓库里，但 live `{SYMBOL}.json` 不再被视为 durable history；真正应持续进入 git 的是 `data/symbols/` 下按时间追加的工件。
+- 最近一次 watchlist 批量运行为多个 symbol 新增了 15:55 / 16:00 checkpoint 工件，说明 append-only 历史已经覆盖到更完整的收盘前检查点。
 
 ## 说明
 

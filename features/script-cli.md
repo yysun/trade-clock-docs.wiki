@@ -4,11 +4,14 @@ type: "feature"
 status: "active"
 source_paths:
   - "README.md"
+  - ".gitignore"
   - ".agents/skills/tradeclock/scripts/README.md"
   - ".agents/skills/tradeclock/SKILL.md"
   - ".agents/skills/tradeclock/references/workflow-contract.md"
   - ".agents/skills/tradeclock/references/validation.md"
   - ".agents/skills/tradeclock/templates/watchlist-snapshot-template.json"
+  - "data/README.md"
+  - "data/snapshots/watchlist/README.md"
   - ".agents/skills/tradeclock/scripts/fetch-symbol-snapshot.js"
   - ".agents/skills/tradeclock/scripts/ask-symbol.js"
   - ".agents/skills/tradeclock/scripts/generate-checkpoint.js"
@@ -47,6 +50,8 @@ TradeClock 的确定性入口都位于 `.agents/skills/tradeclock/scripts/`：
 - 快捷回答：一条命令抓取 snapshot 并直接打印 briefing。
 - 问答入口：接收 host 已解析好的 `symbol` 或 `symbols` 参数并输出简版答案。
 - 校验：确保 JSON 结构与配对 Markdown 同步存在。
+
+这里有一个新的仓库约束：`data/snapshots/watchlist/` 是脚本消费的 runtime input surface，不是 durable git history。README 和目录结构可以保留在仓库里，但 live inbox JSON 不应被视为需要长期提交的结果；真正应该进入历史的是 `data/symbols/` 下新生成的时间戳工件。
 
 ## 当前契约
 
