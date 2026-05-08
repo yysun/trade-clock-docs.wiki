@@ -27,10 +27,11 @@ updated_at: "2026-05-08"
 
 ## 事实
 
-当前脚本 `generate-checkpoint.js` 支持两种输入方式：
+当前脚本 `generate-checkpoint.js` 支持三种入口来源：
 
 - 单个 symbol + 单个 snapshot 文件
 - 小型 watchlist + snapshot 目录
+- 由 `brief-symbol.js` 先自动抓取盘中 snapshot，再把结果交给 `generate-checkpoint.js`
 
 写入顺序是先 JSON 后 Markdown，符合 `AGENTS.md` 中“先校验 JSON 再写 Markdown”的约束。
 
@@ -42,5 +43,6 @@ updated_at: "2026-05-08"
 
 - [[checkpoint-record]]
 - [[data-layout]]
+- [[live-symbol-briefing]]
 - [[script-cli]]
 - [[reasoning-chain]]

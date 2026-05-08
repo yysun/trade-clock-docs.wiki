@@ -28,6 +28,7 @@ updated_at: "2026-05-08"
 
 - [[checkpoint-generation]]: 生成检查点简报的主流程。
 - [[review-and-decision-flow]]: 实际决策记录与后续复盘流程。
+- [[live-symbol-briefing]]: 单个 symbol 从自动抓取 snapshot 到直接输出 briefing 的最短路径。
 
 ### 概念页
 
