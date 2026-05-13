@@ -10,7 +10,8 @@ source_paths:
   - ".agents/skills/tradeclock/rules/output-format.md"
   - ".agents/skills/tradeclock/rules/safety.md"
   - ".agents/skills/tradeclock/scripts/lib/models.js"
-updated_at: "2026-05-08"
+  - ".agents/skills/tradeclock/references/playbooks.md"
+updated_at: "2026-05-13"
 ---
 
 # 理解 TradeClock 建议类型
@@ -33,16 +34,9 @@ TradeClock 的建议不是执行命令，而是 `suggested next move`。它的�
 - `avoid`：当前环境不值得参与，规避是更好的纪律。
 - `review_only`：数据不足或质量不够，只做记录和复查。
 
-## 当前自动模型实际更常给什么
+## 当前自动模型实际会怎么落地
 
-按当前启发式逻辑，自动生成的 checkpoint 和简版回答主要会给出这 4 类：
-
-- `review_only`
-- `wait`
-- `watch`
-- `prepare`
-
-这说明系统目前更擅长做“先别乱动”的过滤，而不是直接升级成更激进的执行倾向。
+按当前启发式逻辑，自动生成的 checkpoint 和简版回答已经会根据盘面结构落到更宽的范围，包括 `enter_candidate`、`trim_candidate`、`exit_candidate` 与 `avoid`。也就是说，系统不再只是“先别乱动”的过滤器；它会在 playbook、entry pattern 和 position plan 都能自圆其说时，给出更明确的候选动作。
 
 ## 怎么读一条完整建议
 
@@ -57,12 +51,21 @@ TradeClock 的建议不是执行命令，而是 `suggested next move`。它的�
 
 如果只看到一个 `wait` 或 `watch`，但没有这些配套字段，那就还不是 TradeClock 想要的完整输出。
 
+在当前版本里，最好把建议和下面三层一起读：
+
+- `playbook`：这是哪一种盘中结构。
+- `entryPattern`：结构是否只是 developing、已经 ready_on_confirmation，还是只剩 reduce_only。
+- `positionPlan`：仓位语言用 `1R` 表达，不直接映射到账户金额。
+
 ## 最常见的理解方式
 
 - `review_only`：先承认信息不够，不强行得出动作结论。
 - `wait`：先等确认，不抢跑。
 - `watch`：继续跟踪，但现在仍偏观察而不是准备执行。
 - `prepare`：可以开始画条件，但还不能把准备当成执行。
+- `enter_candidate`：确认出现后才考虑进入，不等于现在立刻出手。
+- `trim_candidate`：更强调保护已有延伸利润，常见于高位量能转弱或剧本进入去风险阶段。
+- `exit_candidate`：结构或必须守住的参考位被破坏，优先退出而不是解释。
 
 ## 系统不会怎么说
 
@@ -81,3 +84,4 @@ TradeClock 不应该：
 - [[use-in-agent-host]]
 - [[safety-and-confidence]]
 - [[reasoning-chain]]
+- [[playbooks-and-entry-patterns]]

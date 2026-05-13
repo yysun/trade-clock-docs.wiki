@@ -11,9 +11,10 @@ source_paths:
   - "data/snapshots/watchlist/README.md"
   - ".agents/skills/tradeclock/templates/watchlist-snapshot-template.json"
   - ".agents/skills/tradeclock/references/workflow-contract.md"
+  - ".agents/skills/tradeclock/scripts/README.md"
   - ".docs/reqs/2026/05/08/req-tradeclock-mvp.md"
   - ".docs/plans/2026/05/08/plan-tradeclock-mvp.md"
-updated_at: "2026-05-08"
+updated_at: "2026-05-13"
 ---
 
 # 数据布局
@@ -38,15 +39,20 @@ data/snapshots/watchlist/
 
 data/cache/live-snapshots/
   {SYMBOL}.json
+
+presentations/
+  tradeclock-*.md
+  tradeclock-*.pdf
 ```
 
-其中 `memory.md` 是跨日维护文件，日期目录下存放当天各时间点的工件。文件名通过时间戳 + 工件类型区分。`data/snapshots/watchlist/` 是 host 写入结构化 snapshot 的收件箱，`data/cache/live-snapshots/` 用于短期缓存实时抓取结果，并按需创建；它不再依赖单独的目录级说明文件。
+其中 `memory.md` 是跨日维护文件，日期目录下存放当天各时间点的工件。文件名通过时间戳 + 工件类型区分。`data/snapshots/watchlist/` 是 host 写入结构化 snapshot 的收件箱，`data/cache/live-snapshots/` 用于短期缓存实时抓取结果，并按需创建；`presentations/` 则保存从 checkpoint 历史派生出来的汇报 deck。
 
 当前约定进一步把三层边界拉清：
 
 - `data/symbols/` 是 durable history，也是 append-only 系统记录。
 - `data/snapshots/watchlist/` 是 runtime inbox，用来承接 host 写入或实时抓取后的待处理 snapshot。
 - `data/cache/live-snapshots/` 是短期缓存，不属于正式历史。
+- `presentations/` 是派生输出层，适合保存汇报稿和 PDF，不适合替代 review/decision 历史。
 
 因此，snapshot inbox 目录本身和说明文件可以保留在仓库里，但里面的实时 `{SYMBOL}.json` 不应被当作长期历史持续提交。
 
@@ -63,6 +69,7 @@ data/cache/live-snapshots/
 - 读取长期状态：回到 symbol 根目录看 `memory.md`。
 - 查看 host 准备好的输入：检查 `data/snapshots/watchlist/{SYMBOL}.json`，并对照模板确认是否仍有 `REQUIRED_*` 占位值。
 - 查看近期实时抓取缓存：检查 `data/cache/live-snapshots/{SYMBOL}.json`。
+- 查看可直接汇报的 deck：检查 `presentations/` 下按时间命名的 Marp Markdown 和导出 PDF。
 - 当同一 symbol、时间戳和工件类型已存在时，应生成新的时间戳，而不是覆写已有历史。
 - 如果要提交数据变更，优先提交 `data/symbols/` 下新增的时间戳工件和 `data/watchlist.md`，而不是提交 runtime inbox 的刷新结果。
 

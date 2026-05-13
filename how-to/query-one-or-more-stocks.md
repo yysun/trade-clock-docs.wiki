@@ -9,11 +9,13 @@ source_paths:
   - ".agents/skills/tradeclock/scripts/ask-symbol.js"
   - ".agents/skills/tradeclock/scripts/brief-symbol.js"
   - ".agents/skills/tradeclock/scripts/generate-checkpoint.js"
+  - ".agents/skills/tradeclock/scripts/rank-watchlist.js"
+  - ".agents/skills/tradeclock/scripts/generate-report-presentation.js"
   - ".agents/skills/tradeclock/scripts/lib/models.js"
   - ".agents/skills/tradeclock/templates/suggested-next-move.md"
   - ".agents/skills/tradeclock/references/workflow-contract.md"
   - ".agents/skills/tradeclock/rules/safety.md"
-updated_at: "2026-05-08"
+updated_at: "2026-05-13"
 ---
 
 # 查询一只或多只股票
@@ -37,6 +39,7 @@ updated_at: "2026-05-08"
 - 如果你要简版回答，host 调用 `ask-symbol.js` 并传入一个结构化 `symbol`
 - 如果你要完整 briefing，host 调用 `brief-symbol.js`
 - 如果你已经有 snapshot 文件，host 也可以调用 `generate-checkpoint.js`
+- 如果你要一页或多页汇报稿，host 应基于最新 checkpoint 调用 `generate-report-presentation.js --symbol SYMBOL`
 
 ## 多只股票怎么问
 
@@ -52,6 +55,8 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 
 - 如果要快速扫一遍，host 调用 `ask-symbol.js` 并传入结构化 `symbols`
 - 如果需要每只都生成完整 briefing，host 会逐个调用 `brief-symbol.js`，或者先把 ready snapshot 写入 watchlist inbox，再调用 `generate-checkpoint.js --watchlist`
+- 如果要先排序再看重点，host 可以在批量 checkpoint 之后调用 `rank-watchlist.js`
+- 如果要做 watchlist 汇报，host 应调用 `generate-report-presentation.js --watchlist`
 
 ## host 实际在做什么
 
@@ -77,6 +82,7 @@ host 的职责是把这些自然语言表达统一整理成结构化 `symbols` �
 - 风险
 - 避免什么
 - 下次什么时候复查
+- 当前 playbook / entry pattern / position plan（如果该 symbol 已经有足够结构）
 
 对于完整 briefing，则会带上更完整的 checkpoint 结构，包括：
 
@@ -122,20 +128,16 @@ TradeClock 的 `suggested next move` 当前支持 9 类：
 
 ### 当前自动生成逻辑实际会给出的建议
 
-按现在代码里的保守启发式，自动生成 checkpoint / 简版回答时，实际会稳定产出的是下面 4 类：
+按现在代码里的短线启发式，自动生成 checkpoint / 简版回答时，已经会根据 tape 结构产出更宽的类别范围，包括：
 
+- `wait`、`watch`、`prepare`
+- `enter_candidate`
+- `trim_candidate`
+- `exit_candidate`
+- `avoid`
 - `review_only`
-- `wait`
-- `prepare`
-- `watch`
 
-也就是说，当前系统更偏向先回答：
-
-- 现在是否应等待
-- 这个 setup 只是值得观察，还是已经值得准备
-- 数据是否不足到只能先复查
-
-它目前还没有在自动模型里直接产出 `enter_candidate`、`add_candidate`、`trim_candidate`、`exit_candidate`、`avoid` 这些更进一层的类别。它们已经在数据契约和模板里预留好，但不应该在 wiki 里写成“当前一定会自动给出”。
+这说明系统已经不只是“先别乱动”的过滤器，也开始能在结构成熟时给出更具体的候选动作。但这些仍然是候选，不是执行命令。
 
 ### 这些建议怎么理解
 
@@ -143,8 +145,8 @@ TradeClock 的 `suggested next move` 当前支持 9 类：
 - `wait`：看到了一些东西，但更好的纪律是等确认，而不是抢跑。
 - `watch`：setup 在发育，可以继续跟踪，但还没到准备动作的程度。
 - `prepare`：结构开始变得可用，可以提前定义确认条件、失效条件和复查点。
-
-从实盘使用角度看，这套系统目前最擅长的是帮你过滤“现在不该急着动”的场景，而不是激进地产生执行倾向。
+- `enter_candidate`：确认出现后可考虑参与，通常会配套 playbook、size tier 和持有窗口。
+- `trim_candidate` / `exit_candidate`：更适用于已有仓位的风险管理，而不是新开仓。
 
 ### 系统不会怎么表达
 
@@ -174,4 +176,5 @@ TradeClock 不应该把建议写成下面这种样子：
 - [[use-in-agent-host]]
 - [[understand-tradeclock-suggestions]]
 - [[live-symbol-briefing]]
+- [[reporting-and-watchlist-ranking]]
 - [[script-cli]]
